@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <script>"use strict";
+var H2HLanguageRouting = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // ../frontend-shared/src/language-routing.js
+  var language_routing_exports = {};
+  __export(language_routing_exports, {
+    CHOICE_KEY: () => CHOICE_KEY,
+    browserLanguages: () => browserLanguages,
+    languageHref: () => languageHref,
+    preferredLanguage: () => preferredLanguage,
+    primarySubtag: () => primarySubtag,
+    redirect: () => redirect,
+    redirectTarget: () => redirectTarget
+  });
+
+  // ../frontend-shared/src/storage.js
+  var PREFIX = "h2h.";
+  function readLocal(key, win) {
+    try {
+      return win.localStorage.getItem(PREFIX + key);
+    } catch {
+      return void 0;
+    }
+  }
+
+  // ../frontend-shared/src/language-routing.js
+  var CHOICE_KEY = "language";
+  function primarySubtag(tag) {
+    return String(tag || "").trim().toLowerCase().split(/[-_]/)[0];
+  }
+  function preferredLanguage(browserLanguages2, languages) {
+    for (const tag of browserLanguages2 || []) {
+      const code = primarySubtag(tag);
+      if (languages.includes(code)) return code;
+    }
+    return null;
+  }
+  function browserLanguages(win) {
+    const preferences = win.navigator?.languages;
+    return preferences?.length ? preferences : [win.navigator?.language];
+  }
+  function languageHref({ root = "", page = "", language, defaultLanguage, search = "", hash = "" }) {
+    const prefix = language === defaultLanguage ? "" : `${language}/`;
+    const path = `${root}${prefix}${page}` || "./";
+    return `${path}${search}${hash}`;
+  }
+  function redirectTarget({ pageLanguage, storedChoice, browserLanguages: browserLanguages2, languages, defaultLanguage }) {
+    const remembered = languages.includes(
+      /** @type {string} */
+      storedChoice
+    ) ? storedChoice : null;
+    const target = remembered || (pageLanguage === defaultLanguage ? preferredLanguage(browserLanguages2, languages) || defaultLanguage : pageLanguage);
+    return target !== pageLanguage ? target : null;
+  }
+  function redirect(config, win) {
+    const storedChoice = readLocal(CHOICE_KEY, win);
+    if (storedChoice === void 0) return;
+    const target = redirectTarget({
+      pageLanguage: config.language,
+      storedChoice,
+      browserLanguages: browserLanguages(win),
+      languages: config.languages,
+      defaultLanguage: config.defaultLanguage
+    });
+    if (!target) return;
+    const href = languageHref({
+      ...config,
+      language: target,
+      search: win.location.search,
+      hash: win.location.hash
+    });
+    if (new URL(href, win.location.href).href !== win.location.href) win.location.replace(href);
+  }
+  return __toCommonJS(language_routing_exports);
+})();
+Object.freeze(H2HLanguageRouting);
+
+H2HLanguageRouting.redirect({"root": "../../", "page": "contact/", "language": "fr", "languages": ["en", "fr"], "defaultLanguage": "en"}, globalThis);</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact · H2H Edge</title>
+    <meta name="description" content="Envoyer un message à H2H Edge.">
+    <link rel="canonical" href="https://h2hedge.com/fr/contact/">
+    <link rel="alternate" hreflang="en" href="https://h2hedge.com/contact/">
+    <link rel="alternate" hreflang="fr" href="https://h2hedge.com/fr/contact/">
+    <link rel="alternate" hreflang="x-default" href="https://h2hedge.com/contact/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="H2H Edge">
+    <meta property="og:title" content="Contact · H2H Edge">
+    <meta property="og:description" content="Envoyer un message à H2H Edge.">
+    <meta property="og:url" content="https://h2hedge.com/fr/contact/">
+    <meta property="og:image" content="https://h2hedge.com/assets/share.ea6626b03adf.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo de H2H Edge">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contact · H2H Edge">
+    <meta name="twitter:description" content="Envoyer un message à H2H Edge.">
+    <meta name="twitter:image" content="https://h2hedge.com/assets/share.ea6626b03adf.png">
+    <meta name="twitter:image:alt" content="Logo de H2H Edge">
+    <meta name="theme-color" content="#24472e">
+    <link rel="icon" href="../../assets/favicon.544c4c6c720a.svg" type="image/svg+xml">
+    <link rel="icon" href="../../assets/favicon-32.05c96b985427.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.5d030e3ebe42.png">
+    <link rel="manifest" href="../../site.7e8c4b6213b8.webmanifest">
+    <link rel="stylesheet" href="../../styles.415015098281.css">
+    <script type="application/json" id="uzga">{"root": "../../", "page": "contact/", "language": "fr", "languages": ["en", "fr"], "defaultLanguage": "en"}</script>
+    <script src="../../app.9df78ec51fe8.js" defer></script>
+  </head>
+  <body>
+    <a class="i6eh" href="#p8lw">Aller au contenu</a>
+
+    <header class="eq4i">
+      <div class="z9om cjxj">
+        <a class="yms8" href="../../fr/" aria-label="H2H Edge, accueil">
+          <svg class="pvmf" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <polygon points="6,10 20,10 31,32 20,54 6,54 17,32"></polygon>
+            <polygon points="58,10 44,10 33,32 44,54 58,54 47,32"></polygon>
+          </svg>
+          <span class="zy9b">H2H Edge</span>
+          <span class="nu51">Tennis</span>
+        </a>
+        <a class="nhkg" href="../../fr/explanations/"><svg class="wkdn" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1z M12 5v15"></path></svg><span class="gmid qh7l">Guide</span></a>
+        <a class="h3jl" href="../../fr/tournaments/"><svg class="zisa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4h10v5a5 5 0 0 1-10 0z M7 6H4v1a3 3 0 0 0 3 3 M17 6h3v1a3 3 0 0 1-3 3 M12 14v5 M8 20h8"></path></svg><span class="cl11 qh7l">Tournois</span></a>
+        <a class="dmza" href="../../fr/#accumulators"><svg class="p37g" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h10v4H7z M5 5H3v16h18V5h-2 M7 12h10 M7 16h10"></path></svg><span class="cnfj qh7l">Combinés</span></a>
+        <nav id="c802" class="efv6" aria-label="Langue"><a class="kyko" href="../../contact/" hreflang="en" lang="en" title="English" aria-label="English">EN</a><a class="kyko" href="../../fr/contact/" hreflang="fr" lang="fr" title="Français" aria-label="Français" aria-current="page">FR</a></nav>
+      </div>
+    </header>
+
+    <div class="z9om">
+      <main id="p8lw" class="n878 vv74" tabindex="-1">
+        <h1 class="mgpq">Contact</h1>
+        <p class="h2ww">Envoyez-nous un message avec ce formulaire ou écrivez à <a href="mailto:contact@h2hedge.com">contact@h2hedge.com</a>. Nous répondons par e-mail.</p>
+                <form id="z5ru" class="wo22" novalidate data-access-key="20c8e6bc-f046-4d07-a899-0f39bf35665e">
+          <p class="bks4">Tous les champs sont obligatoires.</p>
+          <div class="wbog">
+            <label for="lw9c">Nom</label>
+            <input id="lw9c" class="sxlj" name="name" type="text" autocomplete="name" maxlength="100"
+                   required aria-describedby="i3b7">
+            <p id="i3b7" class="lpaz" hidden></p>
+          </div>
+          <div class="wbog">
+            <label for="bvii">Adresse e-mail</label>
+            <input id="bvii" class="sxlj" name="email" type="email" autocomplete="email" maxlength="254"
+                   required aria-describedby="r2se">
+            <p id="r2se" class="lpaz" hidden></p>
+          </div>
+          <div class="wbog">
+            <label for="yj51">Objet</label>
+            <input id="yj51" class="sxlj" name="subject" type="text" maxlength="150"
+                   required aria-describedby="dmdu">
+            <p id="dmdu" class="lpaz" hidden></p>
+          </div>
+          <div class="wbog">
+            <label for="idlb">Message</label>
+            <textarea id="idlb" class="sxlj" name="message" rows="7" maxlength="5000"
+                      required aria-describedby="vyrn"></textarea>
+            <p id="vyrn" class="lpaz" hidden></p>
+          </div>
+          <div class="dsyq">
+            <input id="ei4c" name="consent" type="checkbox" required aria-describedby="f8vi">
+            <label for="ei4c">J’accepte que mon nom, mon adresse e-mail et mon message soient transmis par Web3Forms pour que H2H Edge puisse me répondre.</label>
+            <p id="f8vi" class="lpaz" hidden></p>
+          </div>
+          <p class="msot"><a href="../../fr/privacy/#contact-form-data">Comment le formulaire utilise vos données</a></p>
+                    <div class="ar0k" aria-hidden="true">
+            <label for="x0gy">Laissez cette case décochée</label>
+            <input id="x0gy" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off">
+          </div>
+          <button id="b1br" class="ielm" type="submit">Envoyer</button>
+          <p id="qvx6" class="jdr9" role="status" aria-live="polite"></p>
+          <noscript><p class="jdr9">Activez JavaScript pour envoyer le formulaire.</p></noscript>
+        </form>
+      </main>
+    </div>
+
+    <footer class="sj88">
+      <div class="z9om v2vg">
+        <nav class="hf4k" aria-label="Informations sur le site">
+          <div class="q1b0">
+            <h2 class="gf7i">H2H Edge</h2>
+            <a href="../../fr/">Matchs</a>
+            <a href="../../fr/explanations/">Guide</a>
+            <a href="../../fr/tournaments/">Tournois</a>
+            <a href="../../fr/accumulators/" id="rmr5">Combinés</a>
+          </div>
+          <div class="q1b0">
+            <h2 class="gf7i">À propos</h2>
+            <a href="../../fr/legal/">Mentions légales</a>
+            <a href="../../fr/privacy/">Confidentialité</a>
+            <a href="../../fr/disclaimer/">Avertissement</a>
+            <a href="../../fr/contact/" aria-current="page">Contact</a>
+          </div>
+        </nav>
+        <p class="mygu">18+ · Réservé aux majeurs · Informations uniquement, pas un conseil de pari.</p>
+        <p class="x7vf">© 2026 H2H Edge - <span class="ubp2">v1.4.0</span></p>
+      </div>
+    </footer>
+  </body>
+</html>

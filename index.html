@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <script>"use strict";
+var H2HLanguageRouting = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // ../frontend-shared/src/language-routing.js
+  var language_routing_exports = {};
+  __export(language_routing_exports, {
+    CHOICE_KEY: () => CHOICE_KEY,
+    browserLanguages: () => browserLanguages,
+    languageHref: () => languageHref,
+    preferredLanguage: () => preferredLanguage,
+    primarySubtag: () => primarySubtag,
+    redirect: () => redirect,
+    redirectTarget: () => redirectTarget
+  });
+
+  // ../frontend-shared/src/storage.js
+  var PREFIX = "h2h.";
+  function readLocal(key, win) {
+    try {
+      return win.localStorage.getItem(PREFIX + key);
+    } catch {
+      return void 0;
+    }
+  }
+
+  // ../frontend-shared/src/language-routing.js
+  var CHOICE_KEY = "language";
+  function primarySubtag(tag) {
+    return String(tag || "").trim().toLowerCase().split(/[-_]/)[0];
+  }
+  function preferredLanguage(browserLanguages2, languages) {
+    for (const tag of browserLanguages2 || []) {
+      const code = primarySubtag(tag);
+      if (languages.includes(code)) return code;
+    }
+    return null;
+  }
+  function browserLanguages(win) {
+    const preferences = win.navigator?.languages;
+    return preferences?.length ? preferences : [win.navigator?.language];
+  }
+  function languageHref({ root = "", page = "", language, defaultLanguage, search = "", hash = "" }) {
+    const prefix = language === defaultLanguage ? "" : `${language}/`;
+    const path = `${root}${prefix}${page}` || "./";
+    return `${path}${search}${hash}`;
+  }
+  function redirectTarget({ pageLanguage, storedChoice, browserLanguages: browserLanguages2, languages, defaultLanguage }) {
+    const remembered = languages.includes(
+      /** @type {string} */
+      storedChoice
+    ) ? storedChoice : null;
+    const target = remembered || (pageLanguage === defaultLanguage ? preferredLanguage(browserLanguages2, languages) || defaultLanguage : pageLanguage);
+    return target !== pageLanguage ? target : null;
+  }
+  function redirect(config, win) {
+    const storedChoice = readLocal(CHOICE_KEY, win);
+    if (storedChoice === void 0) return;
+    const target = redirectTarget({
+      pageLanguage: config.language,
+      storedChoice,
+      browserLanguages: browserLanguages(win),
+      languages: config.languages,
+      defaultLanguage: config.defaultLanguage
+    });
+    if (!target) return;
+    const href = languageHref({
+      ...config,
+      language: target,
+      search: win.location.search,
+      hash: win.location.hash
+    });
+    if (new URL(href, win.location.href).href !== win.location.href) win.location.replace(href);
+  }
+  return __toCommonJS(language_routing_exports);
+})();
+Object.freeze(H2HLanguageRouting);
+
+H2HLanguageRouting.redirect({"root": "", "page": "", "language": "en", "languages": ["en", "fr"], "defaultLanguage": "en"}, globalThis);</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tennis odds and predictions today: ATP &amp; WTA · H2H Edge</title>
+    <meta name="description" content="H2H Edge: today&#x27;s ATP and WTA singles matches with their odds, our estimated win probabilities and picks, and an accumulator builder.">
+    <link rel="canonical" href="https://h2hedge.com/">
+    <link rel="alternate" hreflang="en" href="https://h2hedge.com/">
+    <link rel="alternate" hreflang="fr" href="https://h2hedge.com/fr/">
+    <link rel="alternate" hreflang="x-default" href="https://h2hedge.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="H2H Edge">
+    <meta property="og:title" content="Tennis odds and predictions today: ATP &amp; WTA · H2H Edge">
+    <meta property="og:description" content="H2H Edge: today&#x27;s ATP and WTA singles matches with their odds, our estimated win probabilities and picks, and an accumulator builder.">
+    <meta property="og:url" content="https://h2hedge.com/">
+    <meta property="og:image" content="https://h2hedge.com/assets/share.ea6626b03adf.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="H2H Edge logo">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="fr_FR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tennis odds and predictions today: ATP &amp; WTA · H2H Edge">
+    <meta name="twitter:description" content="H2H Edge: today&#x27;s ATP and WTA singles matches with their odds, our estimated win probabilities and picks, and an accumulator builder.">
+    <meta name="twitter:image" content="https://h2hedge.com/assets/share.ea6626b03adf.png">
+    <meta name="twitter:image:alt" content="H2H Edge logo">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "H2H Edge", "url": "https://h2hedge.com/", "inLanguage": "en"}</script>
+    <meta name="theme-color" content="#24472e">
+    <link rel="icon" href="assets/favicon.544c4c6c720a.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/favicon-32.05c96b985427.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.5d030e3ebe42.png">
+    <link rel="manifest" href="site.7e8c4b6213b8.webmanifest">
+    <link rel="stylesheet" href="styles.415015098281.css">
+    <script type="application/json" id="uzga">{"root": "", "page": "", "language": "en", "languages": ["en", "fr"], "defaultLanguage": "en"}</script>
+    <script src="app.9df78ec51fe8.js" defer></script>
+  </head>
+  <body>
+    <a class="i6eh" href="#p8lw">Skip to content</a>
+
+    <header class="eq4i">
+      <div class="z9om cjxj">
+        <a class="yms8" href="./" aria-label="H2H Edge, home">
+          <svg class="pvmf" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <polygon points="6,10 20,10 31,32 20,54 6,54 17,32"></polygon>
+            <polygon points="58,10 44,10 33,32 44,54 58,54 47,32"></polygon>
+          </svg>
+          <span class="zy9b">H2H Edge</span>
+          <span class="nu51">Tennis</span>
+        </a>
+        <button id="v56y" class="nhkg" type="button" aria-haspopup="dialog" aria-controls="kpb3" aria-expanded="false"><svg class="wkdn" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1z M12 5v15"></path></svg><span class="gmid qh7l">Guide</span></button>
+        <button id="tnxn" class="h3jl" type="button" aria-haspopup="dialog" aria-controls="xbr9" aria-expanded="false"><svg class="zisa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4h10v5a5 5 0 0 1-10 0z M7 6H4v1a3 3 0 0 0 3 3 M17 6h3v1a3 3 0 0 1-3 3 M12 14v5 M8 20h8"></path></svg><span class="cl11 qh7l">Tournaments</span></button>
+        <button id="kq77" class="dmza" type="button" aria-haspopup="dialog" aria-controls="aqc1" aria-expanded="false"><svg class="p37g" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h10v4H7z M5 5H3v16h18V5h-2 M7 12h10 M7 16h10"></path></svg><span class="cnfj qh7l">Accumulators</span><span id="nfxr" class="lbjj" aria-hidden="true" hidden></span></button>
+        <nav id="c802" class="efv6" aria-label="Language"><a class="kyko" href="./" hreflang="en" lang="en" title="English" aria-label="English" aria-current="page">EN</a><a class="kyko" href="fr/" hreflang="fr" lang="fr" title="Français" aria-label="Français">FR</a></nav>
+      </div>
+    </header>
+
+    <div class="z9om">
+      <main id="p8lw" class="n878" tabindex="-1">
+        <section class="lwer" aria-labelledby="gl51">
+          <p class="gsnf">ATP and WTA singles, day by day</p>
+          <h1 id="gl51">Tennis odds with our own win estimates</h1>
+          <p class="kzi1">Compare the bookmaker&#x27;s odds with our estimated win probability, see our automatic picks and combine odds into accumulators. For information only, not betting advice.</p>
+        </section>
+
+<section class="qwhq j6h2">
+<h2>Next tournaments</h2>
+<p>The next ATP and WTA tournaments we cover, with their first day. Each page gives the place, the level, the surface and what to know about the event.</p>
+<ul>
+<li><a href="tournaments/brisbane/">Brisbane International 2027: dates, surface and matches</a> · Sunday, 3 January 2027</li>
+<li><a href="tournaments/auckland/">ASB Classic (Auckland) 2027: dates, surface and matches</a> · Monday, 4 January 2027</li>
+<li><a href="tournaments/adelaide/">Adelaide International 2027: dates, surface and matches</a> · Monday, 11 January 2027</li>
+<li><a href="tournaments/australian-open/">Australian Open 2027: dates, surface and matches</a> · Sunday, 17 January 2027</li>
+<li><a href="tournaments/montpellier/">Open Occitanie (Montpellier) 2027: dates, surface and matches</a> · Monday, 1 February 2027</li>
+</ul>
+<p><a href="tournaments/">All tournaments, with their levels and surfaces</a></p>
+</section>
+        <section id="otkx" class="qwhq" aria-labelledby="uhxn">
+          <h2 id="uhxn" class="gykq">Matches</h2>
+          <nav id="n5q8" class="i851" aria-label="Match days"></nav>
+          <form id="wxhj" class="hf42" role="search" aria-label="Filter matches">
+                        <button id="qyc3" class="lusi" type="button" aria-expanded="false" aria-controls="tod3">
+              Filters<span id="ie1m" class="r7lb"></span>
+            </button>
+            <div id="tod3" class="wpa6">
+            <label class="rymb">
+              <span class="jg5c">Tour</span>
+              <select id="vdeh" class="pbcb" name="tour">
+                <option value="all">All</option>
+                <option value="atp">ATP</option>
+                <option value="wta">WTA</option>
+              </select>
+            </label>
+            <label class="rymb">
+              <span class="jg5c">Status</span>
+              <select id="njoj" class="pbcb" name="status">
+                <option value="all">All</option>
+                <option value="not-finished">Upcoming</option>
+                <option value="in-progress">In progress</option>
+              </select>
+            </label>
+            </div>
+            <label class="rymb nzae">
+              <span class="jg5c">Search</span>
+              <input id="yzo4" class="pbcb" type="search" name="q" maxlength="80"
+                     placeholder="Player or tournament" autocomplete="off" enterkeyhint="search">
+            </label>
+          </form>
+          <p id="o4pz" class="mc26" role="status" hidden></p>
+          <p id="z273" class="fmbr"></p>
+          <div id="kzkz" class="gyj4" aria-live="polite">
+            
+            <div class="bvkl"><p>Turn on JavaScript to see the odds and our picks.</p></div>
+          </div>
+        </section>
+      </main>
+
+    </div>
+
+    <footer class="sj88">
+      <div class="z9om v2vg">
+        <nav class="hf4k" aria-label="Site information">
+          <div class="q1b0">
+            <h2 class="gf7i">H2H Edge</h2>
+            <a href="./" aria-current="page">Matches</a>
+            <a href="explanations/">Guide</a>
+            <a href="tournaments/">Tournaments</a>
+            <a href="accumulators/" id="rmr5">Accumulators</a>
+          </div>
+          <div class="q1b0">
+            <h2 class="gf7i">About</h2>
+            <a href="legal/">Legal notice</a>
+            <a href="privacy/">Privacy</a>
+            <a href="disclaimer/">Disclaimer</a>
+            <a href="contact/">Contact</a>
+          </div>
+        </nav>
+        <p class="mygu">18+ only · Information only, not betting advice.</p>
+        <p class="x7vf">© 2026 H2H Edge - <span class="ubp2">v1.4.0</span></p>
+      </div>
+    </footer>
+
+    <dialog id="aqc1" class="sn6w" aria-labelledby="ur4b">
+      <div class="sp9w">
+        <header class="qzat">
+          <div>
+            <div class="e7mx">
+              <h2 id="ur4b" class="m8sf">Accumulators</h2>
+              <a class="rjt4" href="accumulators/" aria-label="Open Accumulators as a page" title="Open Accumulators as a page">
+                <svg class="wkdn" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3h7v7M21 3 10 14M10 3H3v18h18v-7"/></svg>
+              </a>
+            </div>
+            <p id="jcfd" class="uqc0"></p>
+          </div>
+          <button class="jqe4" type="button" aria-label="Close" autofocus>✕</button>
+        </header>
+        <div id="i5bz" class="zsg6 gedd"></div>
+      </div>
+    </dialog>
+    <dialog id="xbr9" class="sn6w" aria-labelledby="d2bs">
+      <div class="sp9w">
+        <header class="qzat">
+          <div class="e7mx">
+            <h2 id="d2bs" class="m8sf">Tournaments</h2>
+            <a class="rjt4" href="tournaments/" aria-label="Open Tournaments as a page" title="Open Tournaments as a page">
+              <svg class="wkdn" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3h7v7M21 3 10 14M10 3H3v18h18v-7"/></svg>
+            </a>
+          </div>
+          <button class="jqe4" type="button" aria-label="Close" autofocus>✕</button>
+        </header>
+                <div id="ze3t" class="zsg6"><script type="text/html">        <p class="h2ww">The first big tournaments of the 2027 season, in calendar order. Each page gives the place, the surface and the level, and shows the tournament’s matches while it is being played.</p>
+        <section class="j6h2">
+          <h3>January to March 2027</h3>
+          <ul>
+            <li><a href="tournaments/brisbane/">Brisbane International</a>: ATP 250 and WTA 500, outdoor hard courts</li>
+            <li><a href="tournaments/auckland/">ASB Classic (Auckland)</a>: WTA 250, then ATP 250, outdoor hard courts</li>
+            <li><a href="tournaments/adelaide/">Adelaide International</a>: ATP 250 and WTA 500, outdoor hard courts</li>
+            <li><a href="tournaments/australian-open/">Australian Open</a>: Grand Slam, men and women, outdoor hard courts</li>
+            <li><a href="tournaments/montpellier/">Open Occitanie (Montpellier)</a>: ATP 250, indoor hard courts</li>
+            <li><a href="tournaments/doha/">Qatar Open (Doha)</a>: WTA 1000, then ATP 500, outdoor hard courts</li>
+            <li><a href="tournaments/rotterdam/">ABN AMRO Open (Rotterdam)</a>: ATP 500, indoor hard courts</li>
+            <li><a href="tournaments/dubai/">Dubai Tennis Championships</a>: WTA 1000, then ATP 500, outdoor hard courts</li>
+            <li><a href="tournaments/indian-wells/">BNP Paribas Open (Indian Wells)</a>: ATP Masters 1000 and WTA 1000, outdoor hard courts</li>
+            <li><a href="tournaments/miami/">Miami Open</a>: ATP Masters 1000 and WTA 1000, outdoor hard courts</li>
+          </ul>
+          <p>Dates come from the calendars published for 2027 and can still change.</p>
+        </section>
+        <section class="j6h2">
+          <h3>Read next</h3>
+          <ul>
+            <li><a href="explanations/tennis-tournaments/">Tennis tournaments explained: Grand Slams, 1000, 500 and 250</a></li>
+          </ul>
+        </section></script></div>
+      </div>
+    </dialog>
+    <dialog id="kpb3" class="sn6w" aria-labelledby="te19">
+      <div class="sp9w">
+        <header class="qzat">
+          <div class="e7mx">
+            <h2 id="te19" class="m8sf">Guide</h2>
+            <a class="rjt4" href="explanations/" aria-label="Open the Guide as a page" title="Open the Guide as a page">
+              <svg class="wkdn" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3h7v7M21 3 10 14M10 3H3v18h18v-7"/></svg>
+            </a>
+          </div>
+          <button class="jqe4" type="button" aria-label="Close" autofocus>✕</button>
+        </header>
+                <div id="wkpr" class="zsg6"><script type="text/html"><div class="f5ou"><p class="wjpn">Use this guide to read the match board, the match details and the odds. Missing information is shown as a dash; it does not mean zero.</p>
+<nav class="y7kr" aria-label="Guide"><ul>
+<li><a class="q7o1" href="explanations/#tennis-basics">Tennis basics</a></li>
+<li><a class="q7o1" href="explanations/#match-and-tournament">Match and tournament</a></li>
+<li><a class="q7o1" href="explanations/#player">Player</a></li>
+<li><a class="q7o1" href="explanations/#odds-and-accumulators">Odds and accumulators</a></li>
+<li><a class="q7o1" href="explanations/#accumulator-profile">Accumulator profile</a></li>
+<li><a class="q7o1" href="explanations/#my-bets">My bets</a></li>
+</ul></nav>
+<section class="f69y" id="tennis-basics">
+<h3>Tennis basics</h3>
+<p>New to tennis? Start here: the few words the site uses, each with a short example.</p>
+<dl class="l6ya">
+<dt id="tennis-basics-points-and-games">Points and games</dt>
+<dd><p>A match is played point by point. Points make up a game, counted 0, 15, 30, 40, then game: a player needs four points and a lead of two. At 40-40 the score is deuce. The next point gives advantage; if the player with advantage wins the following point, they win the game, otherwise the score goes back to deuce. The server’s score is said first.</p>
+<p class="bect"><strong>Example:</strong> At 40-30 the server needs one more point. If the receiver wins it, the score is deuce, 40-40.</p>
+</dd>
+<dt id="tennis-basics-sets-and-tiebreaks">Sets and tiebreaks</dt>
+<dd><p>Games make up a set. A player wins a set by reaching six games with a lead of at least two, as in 6-4, or 7-5 after 5-5. At 6-6 a tiebreak decides the set: the first to seven points with a lead of two wins it, and the set is written 7-6. At the Grand Slams, a deciding set that reaches 6-6 is settled instead by a tiebreak to ten points, still with a lead of two. Some scores add the loser’s tiebreak points in parentheses, as in 7-6(5).</p>
+<p class="bect"><strong>Example:</strong> 6-3 means six games to three. 7-6(4) means the set went to a tiebreak, in which the loser scored 4 points.</p>
+</dd>
+<dt id="tennis-basics-match-format">Matches: best of three or five sets</dt>
+<dd><p>Most matches are best of three sets: the first player to win two sets wins the match. Men’s singles at the Grand Slams are best of five, so three sets are needed. In doubles and some other events, a match tiebreak can replace the deciding set: the first to ten points with a lead of two wins it, and it is written in brackets, as in [10-8]. A match score lists its sets in order.</p>
+<p class="bect"><strong>Example:</strong> 6-4 3-6 7-6 is a win by two sets to one: the second set was lost 3-6 and the third was won in a tiebreak.</p>
+</dd>
+<dt id="tennis-basics-server-and-receiver">Server and receiver</dt>
+<dd><p>Every point starts with a serve. The server hits the ball into the service box diagonally opposite, and the other player, the receiver, returns it. A player serves for a whole game, then the roles swap: the server of one game is the receiver of the next. In a tiebreak, the serve changes after the first point, then every two points.</p>
+<p class="bect"><strong>Example:</strong> If A serves the first game of a set, B serves the second, A the third, and so on.</p>
+</dd>
+<dt id="tennis-basics-service-points">Service points and return points</dt>
+<dd><p>A service point is a point a player plays while serving; a return point is one they play while receiving. Every point is a service point for one player and a return point for the other. A serve statistic such as the ace rate is a share of service points; a return statistic is a share of return points.</p>
+<p class="bect"><strong>Example:</strong> A player who served 80 points and hit 6 aces has an ace rate of 6 ÷ 80 × 100 = 7.5%.</p>
+</dd>
+<dt id="tennis-basics-first-and-second-serve">First serve, second serve and double fault</dt>
+<dd><p>The server has two tries on each point. If the first serve misses the service box, a fault, they hit a second serve, usually safer and slower. If the second serve misses too, it is a double fault and the receiver wins the point. A serve that touches the net and then lands in the box, a let, is replayed.</p>
+<p class="bect"><strong>Example:</strong> If 12 of 20 first serves land in, the other 8 points are played on a second serve. A double fault is one of those 8 points, lost by the server.</p>
+</dd>
+<dt id="tennis-basics-ace">Ace</dt>
+<dd><p>An ace is a serve that lands in and that the receiver does not touch: the server wins the point at once. Aces can come from first or second serves.</p>
+</dd>
+<dt id="tennis-basics-break-of-serve">Break and break point</dt>
+<dd><p>Winning a game on the opponent’s serve is a break. The server usually wins more points than the receiver, so a break often decides a set. A break point is a point that gives the receiver the game if they win it, as at 30-40 or advantage to the receiver. A server who wins a break point saves it.</p>
+<p class="bect"><strong>Example:</strong> At 30-40 the receiver has a break point. If the server wins that point, the score is deuce and the break point is saved.</p>
+</dd>
+<dt id="tennis-basics-tours-and-levels">Tours and tournament levels</dt>
+<dd><p>Professional tennis has two main tours: the ATP for men and the WTA for women. Tournaments have levels: the higher the level, the more ranking points and prize money they offer. From lowest to highest on this site: the second tier, with WTA 125 events and ATP Challengers; then 250, 500, 1000 and the four Grand Slams, the Australian Open, Roland-Garros, Wimbledon and the US Open. Below them, ITF events also help players climb the rankings. <a href="explanations/#match-and-tournament-level">Tournament level</a> shows how the board labels them.</p>
+</dd>
+<dt id="tennis-basics-draw-and-rounds">Draw, qualifying and rounds</dt>
+<dd><p>Most tournaments are knockouts: the loser of each match is out. The draw is the bracket that pairs the players, with the best-ranked players, the seeds, placed apart. Before the main draw, qualifying rounds let lower-ranked players win its last places. Each round then halves the field until the final: a 128-player draw has rounds of 128, 64, 32 and 16, then the quarter-finals with 8 players, the semi-finals with 4 and the final. Some events, such as the season-ending Finals, start with round-robin groups. <a href="explanations/#match-and-tournament-round">Round codes</a> lists the short names on the board.</p>
+<p class="bect"><strong>Example:</strong> Winning a 32-player draw takes five wins: round of 32, round of 16, quarter-final, semi-final and final.</p>
+</dd>
+<dt id="tennis-basics-surfaces">Surfaces</dt>
+<dd><p>Courts are hard (an acrylic layer on concrete or asphalt), clay (crushed brick: slower, with a higher bounce) or grass (faster, with a lower bounce). The surface changes how the ball behaves, so some players do much better on one than on another. That is why our own estimate, the <a href="explanations/#player-cmsi">comparison index</a>, takes the surface into account.</p>
+<p class="bect"><strong>Example:</strong> A player who wins most of their matches on clay can struggle on grass in the same season.</p>
+</dd>
+<dt id="tennis-basics-rankings">Rankings</dt>
+<dd><p>Each tour ranks its players by the points they earned in tournaments over roughly the last 12 months. Rank 1 is the best, so a smaller number means a better position. Singles and doubles have separate rankings. A large gap between two ranks suggests a difference in level, but upsets happen: a gap is not a prediction. This site does not show the rankings.</p>
+<p class="bect"><strong>Example:</strong> Rank 12 against rank 120 is a gap of 108 places. The rank-12 player is usually favoured, but not always.</p>
+</dd>
+</dl>
+<nav class="et34" aria-label="Guide chapters — Tennis basics">
+<a href="explanations/#match-and-tournament">Next — Match and tournament</a>
+</nav>
+</section>
+<section class="f69y" id="match-and-tournament">
+<h3>Match and tournament</h3>
+<p>Start with the event, the court and the schedule to put a match in context.</p>
+<dl class="l6ya">
+<dt id="match-and-tournament-tour">Tour: ATP and WTA</dt>
+<dd><p>ATP identifies the men’s circuit and WTA the women’s circuit (<a href="explanations/#tennis-basics-tours-and-levels">Tours and tournament levels</a>). The tournament header combines the tour and its level, for example ATP250 or WTA1000. If the level is unknown, it shows ATP or WTA alone.</p>
+</dd>
+<dt id="match-and-tournament-level">Tournament level</dt>
+<dd><p>The level describes the tournament category, not a player’s rank. <a href="explanations/#tennis-basics-tours-and-levels">Tours and tournament levels</a> lists the categories, from WTA 125 and ATP Challenger to Grand Slam. Numeric levels follow the tour, as in WTA125 or ATP500; named levels use spaces, as in ATP Grand Slam. The season-ending Finals are a separate championship for the season’s leading players, shown as WTA Finals or ATP Finals. If the level is unknown, the header shows ATP or WTA alone. These labels stay in the source language.</p>
+</dd>
+<dt id="match-and-tournament-round">Round codes</dt>
+<dd><p><a href="explanations/#tennis-basics-draw-and-rounds">Draw, qualifying and rounds</a> explains the rounds themselves. The board shows the full round name when there is room, or its code on narrow rows, with the full name on hover and for screen readers. Q means qualifying; Q1–Q4 are qualifying rounds 1–4. R128, R64, R32 and R16 mean the rounds with 128, 64, 32 and 16 places in the draw. QF is a quarter-final, SF a semi-final, F the final, RR a round-robin group stage and BR a bronze medal match. In a round robin, players can play several group matches before any knockout rounds. Shown alone, an UNKNOWN, empty or missing text value becomes “-”, announced as “Unknown”. Missing parts are omitted from composite labels. Other unfamiliar round codes stay as supplied.</p>
+</dd>
+<dt id="match-and-tournament-surface">Surface</dt>
+<dd><p>Hard, Clay and Grass identify the court surface; Carpet may also appear when supplied. <a href="explanations/#tennis-basics-surfaces">Surfaces</a> explains how the surface changes the game.</p>
+</dd>
+<dt id="match-and-tournament-match-type">Singles matches only</dt>
+<dd><p>The site lists singles matches, one player against one player, that have at least one bookmaker odd. Doubles and matches without odds are not shown, so the list of a tournament can be shorter than its order of play.</p>
+</dd>
+<dt id="match-and-tournament-status">Match status</dt>
+<dd><p>Upcoming means the scheduled start is still ahead. In progress comes from the clock, for up to three hours after that start, or from a recent source report; it is not a live score. After that, the match reads Past match. The site shows no scores or results. Suspended, Postponed and Cancelled reflect reported changes, while Not in current schedule means the match is absent from the source’s current listing.</p>
+</dd>
+<dt id="match-and-tournament-unconfirmed">Date TBC and Time TBC</dt>
+<dd><p>Date TBC means the scheduled date is provisional; its time is provisional too. Time TBC means no start time is known, without saying that the date is provisional. A displayed time prefixed with ≈ is provisional: it is an estimate while the order of play is not published, not a confirmed start.</p>
+</dd>
+<dt id="match-and-tournament-schedule">Local times and schedule changes</dt>
+<dd><p>Times use your browser’s time zone, shown above the board, rather than the tournament’s local time. The day selector groups matches by their scheduled UTC day, so a local date can differ. Schedule revised marks a reported schedule change; a confirmed move can place an unstarted match on another day. The “Moved from …” note names the earlier scheduled day. Participants changed keeps the original pairing visible with a note. On a Date TBC row, Status revised can flag another reported change without repeating the provisional date label. Check the notes because the schedule can change.</p>
+</dd>
+</dl>
+<nav class="et34" aria-label="Guide chapters — Match and tournament">
+<a href="explanations/#tennis-basics">Previous — Tennis basics</a>
+<a href="explanations/#player">Next — Player</a>
+</nav>
+</section>
+<section class="f69y" id="player">
+<h3>Player</h3>
+<p>The Players section of a match’s details shows, for each player, our estimate of their chance of winning and a few facts. <a href="explanations/#match-and-tournament">Match and tournament</a> explains the match itself.</p>
+<dl class="l6ya">
+<dt id="player-cmsi">Comparison index</dt>
+<dd><p>Our own estimate of each player’s chance of winning a singles match, as a whole number from 0 to 100. The two players’ numbers add up to 100. It is calculated before the match from past results, the surface and the players’ ages, or their rankings when past results are missing, without using the odds. A dash means that there is no estimate. It is an estimate, not advice or a guarantee.</p>
+<p class="bect"><strong>Example:</strong> At 73 against 27, the first player is the favourite of this estimate. A favourite can still lose.</p>
+</dd>
+<dt id="player-age">Age</dt>
+<dd><p>The age in years supplied in the collected profile. The page does not recalculate it from a birth date, so it reflects the available profile update.</p>
+</dd>
+<dt id="player-plays">Plays</dt>
+<dd><p>Right-handed or Left-handed describes the racket hand. A dash means that the hand is unknown. It describes technique, not strength.</p>
+</dd>
+</dl>
+<nav class="et34" aria-label="Guide chapters — Player">
+<a href="explanations/#match-and-tournament">Previous — Match and tournament</a>
+<a href="explanations/#odds-and-accumulators">Next — Odds and accumulators</a>
+</nav>
+</section>
+<section class="f69y" id="odds-and-accumulators">
+<h3>Odds and accumulators</h3>
+<p>Understand decimal odds, our picks, and how combining selections affects the potential return and the chance of winning.</p>
+<dl class="l6ya">
+<dt id="odds-and-accumulators-decimal-odds">Decimal odds</dt>
+<dd><p>The site shows decimal odds with two decimal places. They give the total return for each unit staked if the selection wins, including the original stake. They do not give the profit alone.</p>
+<p class="nq34"><strong>Formula:</strong> Return = stake × decimal odds; profit = return − stake.</p>
+<p class="bect"><strong>Example:</strong> €10 at 2.50 returns €10 × 2.50 = €25, including the €10 stake. Profit is €25 − €10 = €15.</p>
+</dd>
+<dt id="odds-and-accumulators-implied-probability">Implied probability</dt>
+<dd><p>This turns a price into a percentage to help you read odds. The site does not display it. It is not the player’s measured chance of winning.</p>
+<p class="nq34"><strong>Formula:</strong> Implied probability = 1 ÷ decimal odds × 100.</p>
+<p class="bect"><strong>Example:</strong> Odds of 1.60 imply 1 ÷ 1.60 × 100 = 62.5%.</p>
+</dd>
+<dt id="odds-and-accumulators-bookmaker-margin">Bookmaker’s margin</dt>
+<dd><p>For a market with mutually exclusive outcomes covering every possibility, add the implied probabilities from the same bookmaker. The excess over 100% is the margin built into those prices, not a forecast or a guaranteed profit for the bookmaker. Round after adding the unrounded values.</p>
+<p class="nq34"><strong>Formula:</strong> Margin = sum of (1 ÷ each outcome’s decimal odds × 100) − 100%.</p>
+<p class="bect"><strong>Example:</strong> For two possible match winners at 1.80 and 2.00: 55.6% + 50% ≈ 105.6%, a margin of about 5.6%.</p>
+</dd>
+<dt id="odds-and-accumulators-markets">Markets and selections</dt>
+<dd><p>A market states what you are betting on; a selection is one outcome in it. The available markets depend on the match’s supplied odds. A set-specific label such as Set 3 winner applies to that set only. The site shows no results and does not say whether a selection won or lost: consult the bookmaker’s rules for payment, retirements and void bets.</p>
+</dd>
+<dt id="odds-and-accumulators-match-winner">Match winner</dt>
+<dd><p>The selected player wins the match.</p>
+<p class="bect"><strong>Example:</strong> A player who wins 2-1 in sets wins this selection.</p>
+</dd>
+<dt id="odds-and-accumulators-early-win">EarlyWin market</dt>
+<dd><p>The selected player wins the match OR wins the first set 6-0, 6-1 or 6-2. Either route is enough; satisfying both still counts once. Both players can qualify. The bookmaker’s rules decide when and how the bet is paid.</p>
+<p class="bect"><strong>Example:</strong> Player A wins the first set 6-2 but loses the match 1-2 in sets. A qualifies through the first set; B qualifies through the match win.</p>
+</dd>
+<dt id="odds-and-accumulators-first-set-winner">1st set winner</dt>
+<dd><p>The selected player wins the first set, regardless of who wins the match.</p>
+<p class="bect"><strong>Example:</strong> Winning the first set 7-6 qualifies, even after losing the next two sets.</p>
+</dd>
+<dt id="odds-and-accumulators-second-set-winner">2nd set winner</dt>
+<dd><p>The selected player wins the second set, regardless of who wins the match.</p>
+<p class="bect"><strong>Example:</strong> With a score of 4-6 6-3 2-6 from A’s side, A wins this selection.</p>
+</dd>
+<dt id="odds-and-accumulators-win-at-least-one-set-yes">Win at least 1 set</dt>
+<dd><p>Yes wins when the selected player wins one or more sets in the match.</p>
+<p class="bect"><strong>Example:</strong> A player losing 1-2 in sets has won one set, so Yes wins.</p>
+</dd>
+<dt id="odds-and-accumulators-win-at-least-one-set-no">Win at least 1 set · No</dt>
+<dd><p>No wins when the selected player wins no sets.</p>
+<p class="bect"><strong>Example:</strong> A player losing 0-2 in sets wins the No selection.</p>
+</dd>
+<dt id="odds-and-accumulators-set-handicap">Set handicap</dt>
+<dd><p>This market compares sets won. “Wins by 2 or more sets” needs a winning margin of at least two. “Does not lose, or loses by exactly 1 set” allows a win or a loss by one set.</p>
+<p class="nq34"><strong>Formula:</strong> Set margin = selected player’s sets won − opponent’s sets won.</p>
+<p class="bect"><strong>Example:</strong> A 2-0 win gives 2 − 0 = 2 and meets “wins by 2 or more sets”. A 1-2 loss gives 1 − 2 = −1 and meets “does not lose, or loses by exactly 1 set”.</p>
+</dd>
+<dt id="odds-and-accumulators-total-games-over">Total games · Over</dt>
+<dd><p>Total games adds both players’ games across the match. Over needs strictly more than the chosen line. With a half-game line such as 19.5, the total can never equal the line. Consult the bookmaker’s rules for settlement.</p>
+<p class="nq34"><strong>Formula:</strong> Total games = sum of both players’ games in every set; Over wins if total &gt; line.</p>
+<p class="bect"><strong>Example:</strong> 6-4 6-4 gives 6 + 4 + 6 + 4 = 20 games. Over 19.5 wins.</p>
+</dd>
+<dt id="odds-and-accumulators-total-games-under">Total games · Under</dt>
+<dd><p>Under needs strictly fewer games than the chosen line. With a half-game line such as 20.5, the total can never equal the line. Consult the bookmaker’s rules for settlement.</p>
+<p class="nq34"><strong>Formula:</strong> Under wins if total games &lt; line.</p>
+<p class="bect"><strong>Example:</strong> 6-4 6-4 gives 20 games. Under 20.5 wins; Under 19.5 loses.</p>
+</dd>
+<dt id="odds-and-accumulators-correct-score-sets">Correct score (sets)</dt>
+<dd><p>Predict the final number of sets won by each player. Read the players in the order attached to the selection, which can differ from their order on the match board.</p>
+<p class="bect"><strong>Example:</strong> A 2-1 selection needs that player to win two sets and the opponent one; 2-0 does not qualify.</p>
+</dd>
+<dt id="odds-and-accumulators-both-players-win-a-set">Both players to win a set</dt>
+<dd><p>Yes needs each player to win at least one set. No needs at least one player to win no sets.</p>
+<p class="bect"><strong>Example:</strong> A 2-1 result wins Yes; a 2-0 result wins No.</p>
+</dd>
+<dt id="odds-and-accumulators-other">Any other market</dt>
+<dd><p>For a market not listed above, the site shows the bookmaker’s market name and selection as supplied, plus the set number if given. Read those labels to see what must happen for your selection to win: “Any other market” has no rule of its own.</p>
+<p class="bect"><strong>Example:</strong> A supplied market labelled for Set 3 concerns that set, rather than the whole match.</p>
+</dd>
+<dt id="odds-and-accumulators-picks">Our picks</dt>
+<dd><p>Our picks are the automatic result of our statistical calculation for a match. They are calculated from past matches, without using the odds. The odds that match one carry the “Our pick” mark and are checked in advance. You can uncheck them like any other odd, or all the odds of a match at once with “Clear selected”. The buttons above the match list select or clear all our picks for today or tomorrow. The support, from 0 to 100, is the strength of the statistical evidence, not a probability of winning. Some matches are not covered by the calculation, or do not have enough evidence: they have no pick. A pick can be wrong: it is neither advice nor a guarantee.</p>
+<p class="bect"><strong>Example:</strong> “Our pick · 72.0” means a support of 72 out of 100, not a 72% chance of winning.</p>
+</dd>
+<dt id="odds-and-accumulators-accumulator-odds">Accumulator odds</dt>
+<dd><p>An accumulator combines several selections, called legs, into one bet. Every leg must win for the full winning return. The site first rounds each price to two decimal places, multiplies the prices, then rounds the displayed combined odds to two decimal places. Odds-range checks use the product before display rounding.</p>
+<p class="nq34"><strong>Formula:</strong> Accumulator odds = leg 1 odds × leg 2 odds × … .</p>
+<p class="bect"><strong>Example:</strong> Three legs at 1.50, 1.80 and 2.00 give 1.50 × 1.80 × 2.00 = 5.40.</p>
+</dd>
+<dt id="odds-and-accumulators-return">Potential return</dt>
+<dd><p>The displayed potential return uses the stake and the combined odds rounded to two decimals. It includes the stake and assumes every leg wins; it is not guaranteed.</p>
+<p class="nq34"><strong>Formula:</strong> Potential return = stake × displayed accumulator odds.</p>
+<p class="bect"><strong>Example:</strong> €10 at 5.40 returns €10 × 5.40 = €54, including the stake.</p>
+</dd>
+<dt id="odds-and-accumulators-more-legs">Why more legs means less chance</dt>
+<dd><p>Every leg must win. If the outcomes are independent, multiply their chances to find the chance of all winning. Independence means one outcome does not change the others’ chances. If outcomes are linked, use the chance of each one winning given that the earlier ones have won. This example assumes actual chances, not chances inferred from bookmaker prices.</p>
+<p class="nq34"><strong>Formula:</strong> For independent legs: chance of all winning = chance 1 × chance 2 × … .</p>
+<p class="bect"><strong>Example:</strong> Three independent legs with a 60% chance each give 0.6 × 0.6 × 0.6 = 0.216, or 21.6%.</p>
+</dd>
+<dt id="odds-and-accumulators-building">How accumulators are built</dt>
+<dd><p>The site combines the checked odds, <a href="explanations/#odds-and-accumulators-picks">our picks</a> included, using the active profile and leg filters. It applies eligibility, compatibility and use limits, then ranks the combinations. Generation does not predict which bets will win. The full rules are under <a href="./#accumulators">How accumulators are built in the Accumulators drawer</a>. The builder also has its own page: use the icon beside the drawer’s title.</p>
+</dd>
+<dt id="odds-and-accumulators-responsible-gambling">Responsible gambling</dt>
+<dd><p>Odds are not a prediction. 18+ only · Information only, not betting advice. Gambling involves risks: debt, addiction... Call 09-74-75-13-13 (standard-rate call). joueurs-info-service.fr</p>
+</dd>
+</dl>
+<nav class="et34" aria-label="Guide chapters — Odds and accumulators">
+<a href="explanations/#player">Previous — Player</a>
+<a href="explanations/#accumulator-profile">Next — Accumulator profile</a>
+</nav>
+</section>
+<section class="f69y" id="accumulator-profile">
+<h3>Accumulator profile</h3>
+<p>The profile and leg filters control which checked odds the browser can combine. Open <a href="./#accumulators">Accumulators</a> to edit them and read the applied rules.</p>
+<dl class="l6ya">
+<dt id="accumulator-profile-limits">Legs, combined odds and result count</dt>
+<dd><p>Minimum legs and Maximum legs limit each accumulator’s size; Minimum combined odds and Maximum combined odds limit its exact price before display rounding. Maximum accumulators caps the number built. Restore defaults resets the build profile, leaving stakes separate. Settings are saved in this browser.</p>
+</dd>
+<dt id="accumulator-profile-priorities">Odds and combined-odds priorities</dt>
+<dd><p>Odds priority orders prices within each market group: other markets first, then Total games Under, then Over. Combinations rank by fewer legs, then more of our picks. Highest support first then prefers the higher lowest and average support, then lower combined odds. Higher combined odds first or Lower combined odds first places that price priority before support. Ties use a fixed order based on the legs.</p>
+</dd>
+<dt id="accumulator-profile-one-side">One side per match</dt>
+<dd><p>Across the build, keep one player’s eligible odds for a match: the highest support first, then the Match winner favourite, then lower eligible odds, then the home player. Odds without a player side stay eligible. Skipped odds stay checked. Each individual accumulator always uses at most one odd per match.</p>
+</dd>
+<dt id="accumulator-profile-share">Max share per match (%)</dt>
+<dd><p>This limits the fraction of the final accumulators that may contain one match, counting all its markets together. The allowed count is rounded down, with at least one appearance allowed. Empty means no share limit. A small match pool can prevent the requested share or result count; the result explains the limit.</p>
+</dd>
+<dt id="accumulator-profile-uses">Default and automatic uses</dt>
+<dd><p>Default uses per odd applies unless an odd has its own Max uses. Auto minimum uses chooses the smallest default reaching Maximum accumulators, or the smallest giving the most accumulators. Own limits and match shares still apply. The chosen value does not change your saved default.</p>
+</dd>
+<dt id="accumulator-profile-filters">Leg filters and support limits</dt>
+<dd><p>Use switches and odds/support bounds decide which checked odds may become legs. An own market bound replaces its global bound; empty means no limit. Support limits apply only to our picks, so the odds you checked yourself stay eligible. Filters skip odds when you build accumulators and never uncheck them.</p>
+</dd>
+<dt id="accumulator-profile-rules">Applied build rules</dt>
+<dd><p>How accumulators are built lists the active rules and the ranking. Started matches and unconfirmed dates are skipped; unknown times remain eligible on a confirmed date. A combination uses one bookmaker and one odd per match. The rules panel states the search limit. If the search stops at that limit, a result message says there are too many combinations to search them all and asks you to check fewer odds or narrow the profile.</p>
+</dd>
+<dt id="accumulator-profile-stakes">Stakes and currency</dt>
+<dd><p>Enter a positive default stake with at most two decimals, or leave it empty. A card inherits it until you enter a stake on that card; clearing the card’s stake restores inheritance when you leave the field. Potential return includes the stake. EUR and USD relabel amounts without conversion. Stake edits do not change building or place a bet.</p>
+</dd>
+<dt id="accumulator-profile-cards">Result cards, sorting and deletion</dt>
+<dd><p>Cards label each leg Our pick or Your choice and show known support. Time ↑, Odds ↑ and Support ↑ sort that card’s legs in ascending order; its legs and combined odds stay the same. The Delete accumulator button, followed by the accumulator’s number, removes the card from the display without building again. A later build can produce it again.</p>
+</dd>
+<dt id="accumulator-profile-transfers">Changes, export and import</dt>
+<dd><p>Changing checked odds, profile or filters makes a shown result out of date; use Generate accumulators again to apply them. Export saves the day’s settings, choices, stakes and shown cards; Import restores them without building again. These files are separate from <a href="explanations/#my-bets-downloads">placed-bet downloads</a>. Neither action submits bets to a bookmaker.</p>
+</dd>
+</dl>
+<nav class="et34" aria-label="Guide chapters — Accumulator profile">
+<a href="explanations/#odds-and-accumulators">Previous — Odds and accumulators</a>
+<a href="explanations/#my-bets">Next — My bets</a>
+</nav>
+</section>
+<section class="f69y" id="my-bets">
+<h3>My bets</h3>
+<p>These are your browser-saved notes that you placed bets yourself. The site does not submit bets or calculate profit.</p>
+<dl class="l6ya">
+<dt id="my-bets-marks">Save and remove a bet</dt>
+<dd><p>Mark as placed saves a snapshot of the accumulator and moves its card to My placed bets. Later builds leave out an accumulator that is already there. Remove from my bets asks for confirmation, then removes the saved record. Use the explicit button: clicking the card background does not save a bet.</p>
+</dd>
+<dt id="my-bets-snapshots">Saved snapshots and stakes</dt>
+<dd><p>A record keeps the legs, prices, support, stake and original build settings at marking time. Later builds and refreshes leave it unchanged. Editing the stake in My placed bets updates its recorded stake and potential return; changing the global default or currency leaves existing records unchanged.</p>
+</dd>
+<dt id="my-bets-downloads">Today and all-bets downloads</dt>
+<dd><p>Download my bets today uses the selected day. Download all my bets includes the readable saved days in this browser. Both are JSON files with your bets and the settings they were built with, for example for your own bet tracker. These downloads are separate from accumulator Export and Import.</p>
+</dd>
+<dt id="my-bets-clear">Browser storage and clearing</dt>
+<dd><p>Bets are saved only in this browser on this device. Download them before clearing. Clear my bets asks for confirmation and removes saved days, including unreadable ones; cancelling leaves them intact. Checked odds, profile, stakes and generated cards remain. Unreadable records block saving and show an error rather than being overwritten.</p>
+</dd>
+</dl>
+<nav class="et34" aria-label="Guide chapters — My bets">
+<a href="explanations/#accumulator-profile">Previous — Accumulator profile</a>
+</nav>
+</section>
+</div></script></div>
+      </div>
+    </dialog>
+  </body>
+</html>

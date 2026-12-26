@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <script>"use strict";
+var H2HLanguageRouting = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // ../frontend-shared/src/language-routing.js
+  var language_routing_exports = {};
+  __export(language_routing_exports, {
+    CHOICE_KEY: () => CHOICE_KEY,
+    browserLanguages: () => browserLanguages,
+    languageHref: () => languageHref,
+    preferredLanguage: () => preferredLanguage,
+    primarySubtag: () => primarySubtag,
+    redirect: () => redirect,
+    redirectTarget: () => redirectTarget
+  });
+
+  // ../frontend-shared/src/storage.js
+  var PREFIX = "h2h.";
+  function readLocal(key, win) {
+    try {
+      return win.localStorage.getItem(PREFIX + key);
+    } catch {
+      return void 0;
+    }
+  }
+
+  // ../frontend-shared/src/language-routing.js
+  var CHOICE_KEY = "language";
+  function primarySubtag(tag) {
+    return String(tag || "").trim().toLowerCase().split(/[-_]/)[0];
+  }
+  function preferredLanguage(browserLanguages2, languages) {
+    for (const tag of browserLanguages2 || []) {
+      const code = primarySubtag(tag);
+      if (languages.includes(code)) return code;
+    }
+    return null;
+  }
+  function browserLanguages(win) {
+    const preferences = win.navigator?.languages;
+    return preferences?.length ? preferences : [win.navigator?.language];
+  }
+  function languageHref({ root = "", page = "", language, defaultLanguage, search = "", hash = "" }) {
+    const prefix = language === defaultLanguage ? "" : `${language}/`;
+    const path = `${root}${prefix}${page}` || "./";
+    return `${path}${search}${hash}`;
+  }
+  function redirectTarget({ pageLanguage, storedChoice, browserLanguages: browserLanguages2, languages, defaultLanguage }) {
+    const remembered = languages.includes(
+      /** @type {string} */
+      storedChoice
+    ) ? storedChoice : null;
+    const target = remembered || (pageLanguage === defaultLanguage ? preferredLanguage(browserLanguages2, languages) || defaultLanguage : pageLanguage);
+    return target !== pageLanguage ? target : null;
+  }
+  function redirect(config, win) {
+    const storedChoice = readLocal(CHOICE_KEY, win);
+    if (storedChoice === void 0) return;
+    const target = redirectTarget({
+      pageLanguage: config.language,
+      storedChoice,
+      browserLanguages: browserLanguages(win),
+      languages: config.languages,
+      defaultLanguage: config.defaultLanguage
+    });
+    if (!target) return;
+    const href = languageHref({
+      ...config,
+      language: target,
+      search: win.location.search,
+      hash: win.location.hash
+    });
+    if (new URL(href, win.location.href).href !== win.location.href) win.location.replace(href);
+  }
+  return __toCommonJS(language_routing_exports);
+})();
+Object.freeze(H2HLanguageRouting);
+
+H2HLanguageRouting.redirect({"root": "../../", "page": "explanations/", "language": "fr", "languages": ["en", "fr"], "defaultLanguage": "en"}, globalThis);</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Guide : comprendre les matchs de tennis et les cotes · H2H Edge</title>
+    <meta name="description" content="Comprendre les libellés des matchs, notre estimation de la probabilité de victoire, nos choix, les cotes et les combinés avec le guide H2H Edge.">
+    <link rel="canonical" href="https://h2hedge.com/fr/explanations/">
+    <link rel="alternate" hreflang="en" href="https://h2hedge.com/explanations/">
+    <link rel="alternate" hreflang="fr" href="https://h2hedge.com/fr/explanations/">
+    <link rel="alternate" hreflang="x-default" href="https://h2hedge.com/explanations/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="H2H Edge">
+    <meta property="og:title" content="Guide : comprendre les matchs de tennis et les cotes · H2H Edge">
+    <meta property="og:description" content="Comprendre les libellés des matchs, notre estimation de la probabilité de victoire, nos choix, les cotes et les combinés avec le guide H2H Edge.">
+    <meta property="og:url" content="https://h2hedge.com/fr/explanations/">
+    <meta property="og:image" content="https://h2hedge.com/assets/share.ea6626b03adf.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo de H2H Edge">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Guide : comprendre les matchs de tennis et les cotes · H2H Edge">
+    <meta name="twitter:description" content="Comprendre les libellés des matchs, notre estimation de la probabilité de victoire, nos choix, les cotes et les combinés avec le guide H2H Edge.">
+    <meta name="twitter:image" content="https://h2hedge.com/assets/share.ea6626b03adf.png">
+    <meta name="twitter:image:alt" content="Logo de H2H Edge">
+    <meta name="theme-color" content="#24472e">
+    <link rel="icon" href="../../assets/favicon.544c4c6c720a.svg" type="image/svg+xml">
+    <link rel="icon" href="../../assets/favicon-32.05c96b985427.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.5d030e3ebe42.png">
+    <link rel="manifest" href="../../site.7e8c4b6213b8.webmanifest">
+    <link rel="stylesheet" href="../../styles.415015098281.css">
+    <script type="application/json" id="uzga">{"root": "../../", "page": "explanations/", "language": "fr", "languages": ["en", "fr"], "defaultLanguage": "en"}</script>
+    <script src="../../app.9df78ec51fe8.js" defer></script>
+  </head>
+  <body>
+    <a class="i6eh" href="#p8lw">Aller au contenu</a>
+
+    <header class="eq4i">
+      <div class="z9om cjxj">
+        <a class="yms8" href="../../fr/" aria-label="H2H Edge, accueil">
+          <svg class="pvmf" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <polygon points="6,10 20,10 31,32 20,54 6,54 17,32"></polygon>
+            <polygon points="58,10 44,10 33,32 44,54 58,54 47,32"></polygon>
+          </svg>
+          <span class="zy9b">H2H Edge</span>
+          <span class="nu51">Tennis</span>
+        </a>
+        <a class="nhkg" href="../../fr/explanations/" aria-current="page"><svg class="wkdn" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1z M12 5v15"></path></svg><span class="gmid qh7l">Guide</span></a>
+        <a class="h3jl" href="../../fr/tournaments/"><svg class="zisa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4h10v5a5 5 0 0 1-10 0z M7 6H4v1a3 3 0 0 0 3 3 M17 6h3v1a3 3 0 0 1-3 3 M12 14v5 M8 20h8"></path></svg><span class="cl11 qh7l">Tournois</span></a>
+        <a class="dmza" href="../../fr/#accumulators"><svg class="p37g" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h10v4H7z M5 5H3v16h18V5h-2 M7 12h10 M7 16h10"></path></svg><span class="cnfj qh7l">Combinés</span></a>
+        <nav id="c802" class="efv6" aria-label="Langue"><a class="kyko" href="../../explanations/" hreflang="en" lang="en" title="English" aria-label="English">EN</a><a class="kyko" href="../../fr/explanations/" hreflang="fr" lang="fr" title="Français" aria-label="Français" aria-current="page">FR</a></nav>
+      </div>
+    </header>
+
+    <div class="z9om">
+      <main id="p8lw" class="n878 vv74" tabindex="-1">
+        <h1 class="mgpq">Guide : comprendre les matchs de tennis et les cotes</h1>
+<div class="f5ou"><p class="wjpn">Ce guide vous aide à lire le tableau des matchs, les détails d’un match et les cotes. Une information manquante apparaît sous la forme d’un tiret, qui ne signifie pas zéro.</p>
+<nav class="y7kr" aria-label="Guide"><ul>
+<li><a class="q7o1" href="../../fr/explanations/#tennis-basics">Les bases du tennis</a></li>
+<li><a class="q7o1" href="../../fr/explanations/#match-and-tournament">Match et tournoi</a></li>
+<li><a class="q7o1" href="../../fr/explanations/#player">Joueur</a></li>
+<li><a class="q7o1" href="../../fr/explanations/#odds-and-accumulators">Cotes et combinés</a></li>
+<li><a class="q7o1" href="../../fr/explanations/#accumulator-profile">Profil des combinés</a></li>
+<li><a class="q7o1" href="../../fr/explanations/#my-bets">Mes paris</a></li>
+</ul></nav>
+<section class="f69y" id="tennis-basics">
+<h2>Les bases du tennis</h2>
+<p>Vous découvrez le tennis ? Commencez ici : les quelques mots qu’emploie le site, chacun avec un court exemple.</p>
+<dl class="l6ya">
+<dt id="tennis-basics-points-and-games">Points et jeux</dt>
+<dd><p>Un match se joue point par point. Les points forment un jeu, comptés 0, 15, 30, 40, puis jeu : il faut quatre points et deux points d’avance. À 40-40, on dit égalité. Le point suivant donne l’avantage ; si le joueur qui a l’avantage gagne aussi le point d’après, il remporte le jeu, sinon on revient à égalité. On annonce d’abord le score du serveur.</p>
+<p class="bect"><strong>Exemple :</strong> À 40-30, il manque un point au serveur. Si le relanceur le gagne, c’est égalité, 40-40.</p>
+</dd>
+<dt id="tennis-basics-sets-and-tiebreaks">Sets et jeux décisifs</dt>
+<dd><p>Les jeux forment un set, ou manche. Un joueur gagne le set en atteignant six jeux avec au moins deux jeux d’avance, comme 6-4, ou 7-5 après 5-5. À 6-6, un jeu décisif (tie-break) départage les joueurs : le premier à sept points avec deux points d’avance gagne le set, noté 7-6. En Grand Chelem, un set décisif qui atteint 6-6 se décide plutôt par un jeu décisif en dix points, toujours avec deux points d’avance. Certains scores ajoutent entre parenthèses les points du perdant dans le jeu décisif, comme 7-6(5).</p>
+<p class="bect"><strong>Exemple :</strong> 6-3 signifie six jeux à trois. 7-6(4) signifie que le set s’est joué au jeu décisif, où le perdant a marqué 4 points.</p>
+</dd>
+<dt id="tennis-basics-match-format">Match : au meilleur des trois ou des cinq sets</dt>
+<dd><p>La plupart des matchs se jouent au meilleur des trois sets : le premier à gagner deux sets remporte le match. Le simple messieurs des tournois du Grand Chelem se joue au meilleur des cinq sets : il faut en gagner trois. En double et dans quelques autres épreuves, un super jeu décisif peut remplacer le set décisif : le premier à dix points avec deux points d’avance l’emporte, et il s’écrit entre crochets, comme [10-8]. Un score de match liste ses sets dans l’ordre.</p>
+<p class="bect"><strong>Exemple :</strong> 6-4 3-6 7-6 est une victoire deux sets à un : le deuxième set est perdu 3-6 et le troisième gagné au jeu décisif.</p>
+</dd>
+<dt id="tennis-basics-server-and-receiver">Serveur et relanceur</dt>
+<dd><p>Chaque point commence par un service. Le serveur envoie la balle dans le carré de service opposé en diagonale, et l’autre joueur, le relanceur, la renvoie. Un joueur sert pendant tout un jeu, puis les rôles s’inversent : le serveur d’un jeu est le relanceur du suivant. Au jeu décisif, le service change après le premier point, puis tous les deux points.</p>
+<p class="bect"><strong>Exemple :</strong> Si A sert le premier jeu d’un set, B sert le deuxième, A le troisième, et ainsi de suite.</p>
+</dd>
+<dt id="tennis-basics-service-points">Points de service et points de retour</dt>
+<dd><p>Un point de service est un point qu’un joueur joue au service ; un point de retour, un point qu’il joue au retour. Chaque point est un point de service pour l’un et un point de retour pour l’autre. Une statistique de service comme le taux d’aces est une part des points de service ; une statistique de retour, une part des points de retour.</p>
+<p class="bect"><strong>Exemple :</strong> Un joueur qui a servi 80 points et réussi 6 aces a un taux d’aces de 6 ÷ 80 × 100 = 7,5 %.</p>
+</dd>
+<dt id="tennis-basics-first-and-second-serve">Première balle, deuxième balle et double faute</dt>
+<dd><p>Le serveur a droit à deux balles par point. Si la première balle manque le carré de service, c’est une faute, et il joue une deuxième balle, en général plus sûre et plus lente. Si la deuxième balle est aussi faute, c’est une double faute et le relanceur gagne le point. Un service qui touche le filet puis tombe dans le carré, un let, est rejoué.</p>
+<p class="bect"><strong>Exemple :</strong> Si 12 premières balles sur 20 sont réussies, les 8 autres points se jouent sur deuxième balle. Une double faute est l’un de ces 8 points, perdu par le serveur.</p>
+</dd>
+<dt id="tennis-basics-ace">Ace</dt>
+<dd><p>Un ace est un service bon que le relanceur ne touche pas : le serveur gagne le point aussitôt. Un ace peut venir d’une première comme d’une deuxième balle.</p>
+</dd>
+<dt id="tennis-basics-break-of-serve">Break et balle de break</dt>
+<dd><p>Gagner un jeu sur le service adverse, c’est faire un break. Le serveur gagne en général plus de points que le relanceur : un break décide donc souvent d’un set. Une balle de break est un point qui donne le jeu au relanceur s’il le gagne, comme à 30-40 ou avantage relanceur. Le serveur qui gagne une balle de break la sauve.</p>
+<p class="bect"><strong>Exemple :</strong> À 30-40, le relanceur a une balle de break. Si le serveur gagne ce point, c’est égalité et la balle de break est sauvée.</p>
+</dd>
+<dt id="tennis-basics-tours-and-levels">Circuits et niveaux de tournoi</dt>
+<dd><p>Le tennis professionnel compte deux grands circuits : l’ATP pour les hommes et la WTA pour les femmes. Les tournois ont des niveaux : plus le niveau est élevé, plus ils rapportent de points de classement et de gains. Du plus bas au plus haut sur ce site : le deuxième échelon, avec les tournois WTA 125 et les Challengers ATP ; puis 250, 500, 1000 et les quatre tournois du Grand Chelem, l’Open d’Australie, Roland-Garros, Wimbledon et l’US Open. En dessous, les tournois ITF aident aussi les joueurs à monter au classement. <a href="../../fr/explanations/#match-and-tournament-level">Niveau du tournoi</a> montre comment le tableau des matchs les affiche.</p>
+</dd>
+<dt id="tennis-basics-draw-and-rounds">Tableau, qualifications et tours</dt>
+<dd><p>La plupart des tournois se jouent à élimination directe : le perdant de chaque match est éliminé. Le tableau du tournoi fixe les rencontres et sépare les mieux classés, les têtes de série. Avant le tableau principal, les qualifications permettent à des joueurs moins bien classés d’y gagner les dernières places. Chaque tour divise ensuite le nombre de joueurs par deux jusqu’à la finale : un tournoi à 128 joueurs a des tours à 128, 64, 32 et 16, puis les quarts de finale à 8 joueurs, les demi-finales à 4 et la finale. Certaines épreuves, comme les Finals de fin de saison, commencent par une phase de poules. <a href="../../fr/explanations/#match-and-tournament-round">Codes des tours</a> donne les noms courts affichés dans le tableau des matchs.</p>
+<p class="bect"><strong>Exemple :</strong> Remporter un tournoi à 32 joueurs demande cinq victoires : 16es de finale, 8es de finale, quart de finale, demi-finale et finale.</p>
+</dd>
+<dt id="tennis-basics-surfaces">Surfaces</dt>
+<dd><p>Les courts sont en dur (une couche de résine sur béton ou asphalte), en terre battue (brique pilée : plus lente, avec un rebond plus haut) ou en gazon (plus rapide, avec un rebond plus bas). La surface change le comportement de la balle : certains joueurs réussissent bien mieux sur l’une que sur l’autre. C’est pourquoi notre propre estimation, l’<a href="../../fr/explanations/#player-cmsi">indice de comparaison</a>, tient compte de la surface.</p>
+<p class="bect"><strong>Exemple :</strong> Un joueur qui gagne la plupart de ses matchs sur terre battue peut avoir du mal sur gazon la même saison.</p>
+</dd>
+<dt id="tennis-basics-rankings">Classements</dt>
+<dd><p>Chaque circuit classe ses joueurs selon les points gagnés en tournoi sur les 12 derniers mois environ. Le numéro 1 est le meilleur : un nombre plus petit indique une meilleure position. Le simple et le double ont des classements séparés. Un grand écart entre deux classements suggère une différence de niveau, mais les surprises existent : l’écart n’est pas un pronostic. Ce site n’affiche pas les classements.</p>
+<p class="bect"><strong>Exemple :</strong> Le n° 12 face au n° 120 : un écart de 108 places. Le n° 12 est en général favori, mais pas toujours.</p>
+</dd>
+</dl>
+<nav class="et34" aria-label="Chapitres du Guide — Les bases du tennis">
+<a href="../../fr/explanations/#match-and-tournament">Suivant — Match et tournoi</a>
+</nav>
+</section>
+<section class="f69y" id="match-and-tournament">
+<h2>Match et tournoi</h2>
+<p>Le tournoi, le court et le programme donnent le contexte du match.</p>
+<dl class="l6ya">
+<dt id="match-and-tournament-tour">Circuit : ATP et WTA</dt>
+<dd><p>ATP désigne le circuit masculin et WTA le circuit féminin (<a href="../../fr/explanations/#tennis-basics-tours-and-levels">Circuits et niveaux de tournoi</a>). L’en-tête du tournoi associe le circuit à son niveau, par exemple ATP250 ou WTA1000. Si le niveau est inconnu, il affiche seulement ATP ou WTA.</p>
+</dd>
+<dt id="match-and-tournament-level">Niveau du tournoi</dt>
+<dd><p>Le niveau décrit la catégorie du tournoi, pas le classement d’un joueur. <a href="../../fr/explanations/#tennis-basics-tours-and-levels">Circuits et niveaux de tournoi</a> présente les catégories, des WTA 125 et Challengers ATP au Grand Chelem. Les niveaux numériques suivent le circuit, comme WTA125 ou ATP500 ; les niveaux nommés sont séparés par des espaces, comme ATP Grand Slam. Les Finals sont un championnat distinct de fin de saison pour les meilleurs joueurs de l’année, affiché sous la forme WTA Finals ou ATP Finals. Si le niveau est inconnu, l’en-tête affiche seulement ATP ou WTA. Ces libellés restent dans la langue de la source.</p>
+</dd>
+<dt id="match-and-tournament-round">Codes des tours</dt>
+<dd><p><a href="../../fr/explanations/#tennis-basics-draw-and-rounds">Tableau, qualifications et tours</a> explique les tours eux-mêmes. Le tableau des matchs affiche le nom complet du tour quand la place le permet, sinon son code, avec le nom complet au survol et pour les lecteurs d’écran. Q désigne les qualifications ; Q1–Q4 sont les quatre tours des qualifications. R128, R64, R32 et R16 désignent les tours à 128, 64, 32 et 16 places dans le tableau du tournoi. QF signifie quart de finale, SF demi-finale, F finale, RR phase de poules et BR match pour la médaille de bronze. En poules, plusieurs matchs peuvent précéder les tours à élimination directe. Une valeur textuelle UNKNOWN, vide ou absente affichée seule devient « - », annoncée « Inconnu ». Les éléments manquants sont omis des libellés composés. Les autres codes de tours non reconnus restent tels quels.</p>
+</dd>
+<dt id="match-and-tournament-surface">Surface</dt>
+<dd><p>Dur, Terre battue et Gazon désignent la surface du court ; Moquette peut aussi apparaître si la source la fournit. <a href="../../fr/explanations/#tennis-basics-surfaces">Surfaces</a> explique comment la surface change le jeu.</p>
+</dd>
+<dt id="match-and-tournament-match-type">Matchs de simple uniquement</dt>
+<dd><p>Le site présente les matchs de simple, un joueur contre un autre, qui ont au moins une cote de bookmaker. Les doubles et les matchs sans cote n’y figurent pas : la liste d’un tournoi peut donc être plus courte que son programme.</p>
+</dd>
+<dt id="match-and-tournament-status">Statut du match</dt>
+<dd><p>À venir signifie que l’heure prévue n’est pas encore passée. En cours découle de l’horloge, pendant les trois heures suivant cette heure, ou d’un signalement récent de la source ; ce n’est pas un score en direct. Ensuite, le match porte la mention Match passé. Le site n’affiche ni score ni résultat. Suspendu, Reporté et Annulé reflètent des changements signalés, tandis qu’Absent du programme actuel indique que la source ne liste plus le match dans son programme.</p>
+</dd>
+<dt id="match-and-tournament-unconfirmed">Date à confirmer et Heure à confirmer</dt>
+<dd><p>Date à confirmer signifie que la date prévue est provisoire ; l’heure l’est aussi. Heure à confirmer signifie qu’aucune heure de début n’est connue, sans indiquer que la date est provisoire. Le préfixe ≈ devant une heure affichée indique qu’elle est provisoire : c’est une estimation en attendant la publication du programme, pas un début confirmé.</p>
+</dd>
+<dt id="match-and-tournament-schedule">Heures locales et changements de programme</dt>
+<dd><p>Les heures suivent le fuseau de votre navigateur, indiqué au-dessus du tableau des matchs, plutôt que celui du tournoi. Le sélecteur regroupe les matchs par jour UTC prévu : la date locale peut donc différer. Horaire modifié signale un changement de programme ; un déplacement confirmé peut transférer un match non commencé vers un autre jour. La note « Initialement prévu le … » indique le jour prévu auparavant. Joueurs modifiés conserve l’affiche initiale avec une note. Sur une ligne Date à confirmer, Statut modifié peut signaler un autre changement sans répéter la date provisoire. Consultez les notes car le programme peut évoluer.</p>
+</dd>
+</dl>
+<nav class="et34" aria-label="Chapitres du Guide — Match et tournoi">
+<a href="../../fr/explanations/#tennis-basics">Précédent — Les bases du tennis</a>
+<a href="../../fr/explanations/#player">Suivant — Joueur</a>
+</nav>
+</section>
+<section class="f69y" id="player">
+<h2>Joueur</h2>
+<p>La section Joueurs des détails d’un match présente, pour chaque joueur, notre estimation de ses chances de victoire et quelques informations. <a href="../../fr/explanations/#match-and-tournament">Match et tournoi</a> explique le match lui-même.</p>
+<dl class="l6ya">
+<dt id="player-cmsi">Indice de comparaison</dt>
+<dd><p>Notre propre estimation des chances de victoire de chaque joueur dans un match de simple, sous la forme d’un nombre entier de 0 à 100. Les nombres des deux joueurs totalisent 100. Elle est calculée avant le match à partir des résultats passés, de la surface et de l’âge des joueurs, ou de leur classement quand les résultats passés manquent, sans utiliser les cotes. Un tiret indique qu’il n’y a pas d’estimation. C’est une estimation, ni un conseil ni une garantie.</p>
+<p class="bect"><strong>Exemple :</strong> À 73 contre 27, le premier joueur est le favori de cette estimation. Un favori peut quand même perdre.</p>
+</dd>
+<dt id="player-age">Âge</dt>
+<dd><p>L’âge en années fourni par le profil collecté. La page ne le recalcule pas à partir d’une date de naissance : il reflète la mise à jour disponible du profil.</p>
+</dd>
+<dt id="player-plays">Main</dt>
+<dd><p>Droitier ou Gaucher (Droitière ou Gauchère pour une joueuse) désigne la main qui tient la raquette. Un tiret indique que la main est inconnue. Cette information décrit la technique, pas le niveau.</p>
+</dd>
+</dl>
+<nav class="et34" aria-label="Chapitres du Guide — Joueur">
+<a href="../../fr/explanations/#match-and-tournament">Précédent — Match et tournoi</a>
+<a href="../../fr/explanations/#odds-and-accumulators">Suivant — Cotes et combinés</a>
+</nav>
+</section>
+<section class="f69y" id="odds-and-accumulators">
+<h2>Cotes et combinés</h2>
+<p>Comprenez les cotes décimales, nos choix et l’effet d’un combiné sur le gain potentiel et la chance de gagner.</p>
+<dl class="l6ya">
+<dt id="odds-and-accumulators-decimal-odds">Cotes décimales</dt>
+<dd><p>Le site affiche des cotes décimales à deux chiffres après la virgule. Elles donnent le montant total reçu par unité misée si la sélection gagne, mise comprise. Ce montant ne représente pas uniquement le bénéfice.</p>
+<p class="nq34"><strong>Formule :</strong> Montant reçu = mise × cote décimale ; bénéfice = montant reçu − mise.</p>
+<p class="bect"><strong>Exemple :</strong> Une mise de 10 € à 2,50 rapporte 10 € × 2,50 = 25 €, dont les 10 € misés. Le bénéfice est de 25 € − 10 € = 15 €.</p>
+</dd>
+<dt id="odds-and-accumulators-implied-probability">Probabilité implicite</dt>
+<dd><p>Elle transforme une cote en pourcentage pour aider à la lire. Le site ne l’affiche pas. Ce n’est pas une mesure de la chance réelle de victoire du joueur ou de la joueuse.</p>
+<p class="nq34"><strong>Formule :</strong> Probabilité implicite = 1 ÷ cote décimale × 100.</p>
+<p class="bect"><strong>Exemple :</strong> Une cote de 1,60 implique 1 ÷ 1,60 × 100 = 62,5 %.</p>
+</dd>
+<dt id="odds-and-accumulators-bookmaker-margin">Marge du bookmaker</dt>
+<dd><p>Pour un marché dont les issues s’excluent et couvrent toutes les possibilités, additionnez les probabilités implicites du même bookmaker. La part au-delà de 100 % est la marge intégrée aux cotes. Ce n’est ni une prévision ni un bénéfice garanti pour le bookmaker. Arrondissez après avoir additionné les valeurs non arrondies.</p>
+<p class="nq34"><strong>Formule :</strong> Marge = somme des (1 ÷ cote décimale de chaque issue × 100) − 100 %.</p>
+<p class="bect"><strong>Exemple :</strong> Pour deux vainqueurs possibles à 1,80 et 2,00 : 55,6 % + 50 % ≈ 105,6 %, soit une marge d’environ 5,6 %.</p>
+</dd>
+<dt id="odds-and-accumulators-markets">Marchés et sélections</dt>
+<dd><p>Un marché définit l’objet du pari ; une sélection est une issue de ce marché. Les marchés disponibles dépendent des cotes fournies pour le match. Un libellé comme Vainqueur du set 3 ne concerne que ce set. Le site n’affiche pas les résultats et n’indique pas si une sélection a gagné ou perdu : consultez les règles du bookmaker pour les paiements, abandons et paris annulés.</p>
+</dd>
+<dt id="odds-and-accumulators-match-winner">Vainqueur du match</dt>
+<dd><p>La personne sélectionnée remporte le match.</p>
+<p class="bect"><strong>Exemple :</strong> Une victoire 2-1 en sets fait gagner cette sélection.</p>
+</dd>
+<dt id="odds-and-accumulators-early-win">Marché EarlyWin</dt>
+<dd><p>La personne sélectionnée remporte le match OU le premier set 6-0, 6-1 ou 6-2. Une seule condition suffit ; remplir les deux ne compte qu’une fois. Les deux adversaires peuvent remplir la condition. Les règles du bookmaker fixent quand et comment le pari est payé.</p>
+<p class="bect"><strong>Exemple :</strong> A gagne le premier set 6-2 mais perd le match 1-2 en sets. A remplit la condition grâce au premier set ; B la remplit grâce à la victoire dans le match.</p>
+</dd>
+<dt id="odds-and-accumulators-first-set-winner">Vainqueur du 1er set</dt>
+<dd><p>La personne sélectionnée gagne le premier set, quel que soit le résultat du match.</p>
+<p class="bect"><strong>Exemple :</strong> Gagner le premier set 7-6 suffit, même en perdant les deux suivants.</p>
+</dd>
+<dt id="odds-and-accumulators-second-set-winner">Vainqueur du 2e set</dt>
+<dd><p>La personne sélectionnée gagne le deuxième set, quel que soit le résultat du match.</p>
+<p class="bect"><strong>Exemple :</strong> Avec un score de 4-6 6-3 2-6 du point de vue de A, A gagne cette sélection.</p>
+</dd>
+<dt id="odds-and-accumulators-win-at-least-one-set-yes">Gagne au moins 1 set</dt>
+<dd><p>Oui gagne si la personne sélectionnée remporte au moins un set du match.</p>
+<p class="bect"><strong>Exemple :</strong> Une défaite 1-2 en sets contient un set gagné : Oui gagne.</p>
+</dd>
+<dt id="odds-and-accumulators-win-at-least-one-set-no">Gagne au moins 1 set · Non</dt>
+<dd><p>Non gagne si la personne sélectionnée ne remporte aucun set.</p>
+<p class="bect"><strong>Exemple :</strong> Une défaite 0-2 en sets fait gagner la sélection Non.</p>
+</dd>
+<dt id="odds-and-accumulators-set-handicap">Handicap (sets)</dt>
+<dd><p>Ce marché compare les sets gagnés. « Gagne avec au moins 2 sets d’écart » exige une victoire avec au moins deux sets d’avance. « Ne perd pas, ou perd par exactement 1 set » accepte une victoire ou une défaite d’un set.</p>
+<p class="nq34"><strong>Formule :</strong> Écart de sets = sets gagnés par la personne sélectionnée − sets gagnés par l’adversaire.</p>
+<p class="bect"><strong>Exemple :</strong> Une victoire 2-0 donne 2 − 0 = 2 et remplit « gagne avec au moins 2 sets d’écart ». Une défaite 1-2 donne 1 − 2 = −1 et remplit « ne perd pas, ou perd par exactement 1 set ».</p>
+</dd>
+<dt id="odds-and-accumulators-total-games-over">Nombre total de jeux · Plus</dt>
+<dd><p>Le nombre total de jeux additionne les jeux des deux adversaires sur le match. Plus exige un total strictement supérieur au seuil choisi. Avec un seuil en ,5 comme 19,5, le total ne peut jamais être égal au seuil. Consultez les règles du bookmaker pour le règlement.</p>
+<p class="nq34"><strong>Formule :</strong> Nombre total de jeux = somme des jeux des deux adversaires dans chaque set ; Plus gagne si total &gt; seuil.</p>
+<p class="bect"><strong>Exemple :</strong> 6-4 6-4 donne 6 + 4 + 6 + 4 = 20 jeux. Plus de 19,5 gagne.</p>
+</dd>
+<dt id="odds-and-accumulators-total-games-under">Nombre total de jeux · Moins</dt>
+<dd><p>Moins exige un total strictement inférieur au seuil choisi. Avec un seuil en ,5 comme 20,5, le total ne peut jamais être égal au seuil. Consultez les règles du bookmaker pour le règlement.</p>
+<p class="nq34"><strong>Formule :</strong> Moins gagne si nombre total de jeux &lt; seuil.</p>
+<p class="bect"><strong>Exemple :</strong> 6-4 6-4 donne 20 jeux. Moins de 20,5 gagne ; Moins de 19,5 perd.</p>
+</dd>
+<dt id="odds-and-accumulators-correct-score-sets">Score exact (sets)</dt>
+<dd><p>Il faut prévoir le nombre final de sets gagnés par chaque adversaire. Lisez les noms dans l’ordre associé à la sélection, qui peut différer de l’ordre du tableau des matchs.</p>
+<p class="bect"><strong>Exemple :</strong> Une sélection 2-1 exige deux sets gagnés par la personne désignée et un par l’adversaire ; 2-0 ne convient pas.</p>
+</dd>
+<dt id="odds-and-accumulators-both-players-win-a-set">Les deux joueurs gagnent un set</dt>
+<dd><p>Oui exige que chaque adversaire gagne au moins un set. Non exige qu’au moins l’un des deux ne gagne aucun set.</p>
+<p class="bect"><strong>Exemple :</strong> Un résultat 2-1 fait gagner Oui ; un résultat 2-0 fait gagner Non.</p>
+</dd>
+<dt id="odds-and-accumulators-other">Tout autre marché</dt>
+<dd><p>Pour un marché absent de la liste ci-dessus, le site affiche le nom du marché et la sélection fournis par le bookmaker, avec le numéro de set s’il est indiqué. Lisez ces libellés pour savoir ce qui doit arriver pour que votre sélection gagne : « Tout autre marché » n’a pas de règle propre.</p>
+<p class="bect"><strong>Exemple :</strong> Un marché fourni avec la mention Set 3 concerne ce set, plutôt que le match entier.</p>
+</dd>
+<dt id="odds-and-accumulators-picks">Nos choix</dt>
+<dd><p>Nos choix sont le résultat automatique de notre calcul statistique pour un match. Ils sont calculés à partir de matchs passés, sans utiliser les cotes. Les cotes qui y correspondent portent la marque « Notre choix » et sont cochées d’avance. Vous pouvez les décocher comme toute autre cote, ou décocher d’un coup toutes les cotes d’un match avec « Décocher ». Les boutons au-dessus de la liste des matchs cochent ou décochent tous nos choix du jour ou du lendemain. La fiabilité, de 0 à 100, mesure la force des éléments statistiques ; ce n’est pas une probabilité de gagner. Certains matchs ne sont pas couverts par le calcul, ou n’ont pas assez d’éléments : nous n’y faisons aucun choix. Un choix peut être faux : ce n’est ni un conseil ni une garantie.</p>
+<p class="bect"><strong>Exemple :</strong> « Notre choix · 72,0 » signifie une fiabilité de 72 sur 100, et non 72 % de chances de gagner.</p>
+</dd>
+<dt id="odds-and-accumulators-accumulator-odds">Cote d’un combiné</dt>
+<dd><p>Un combiné réunit plusieurs sélections en un pari. Chaque sélection doit gagner pour recevoir le gain complet. Le site arrondit d’abord chaque cote à deux décimales, multiplie les cotes, puis arrondit la cote combinée affichée à deux décimales. Les limites de cote sont vérifiées sur le produit avant l’arrondi d’affichage.</p>
+<p class="nq34"><strong>Formule :</strong> Cote combinée = cote de la sélection 1 × cote de la sélection 2 × … .</p>
+<p class="bect"><strong>Exemple :</strong> Trois sélections à 1,50, 1,80 et 2,00 donnent 1,50 × 1,80 × 2,00 = 5,40.</p>
+</dd>
+<dt id="odds-and-accumulators-return">Gain potentiel</dt>
+<dd><p>Le gain potentiel affiché utilise la mise et la cote combinée arrondie à deux décimales. Il comprend la mise et suppose que chaque sélection gagne ; il n’est pas garanti.</p>
+<p class="nq34"><strong>Formule :</strong> Gain potentiel = mise × cote combinée affichée.</p>
+<p class="bect"><strong>Exemple :</strong> 10 € à 5,40 rapportent 10 € × 5,40 = 54 €, mise comprise.</p>
+</dd>
+<dt id="odds-and-accumulators-more-legs">Pourquoi ajouter des sélections réduit les chances</dt>
+<dd><p>Chaque sélection doit gagner. Si les issues sont indépendantes, multipliez leurs chances pour obtenir celle de tout gagner. L’indépendance signifie qu’une issue ne modifie pas les chances des autres. Si les issues sont liées, utilisez la chance que chacune gagne sachant que les précédentes ont gagné. Cet exemple suppose des chances réelles, pas celles déduites des cotes du bookmaker.</p>
+<p class="nq34"><strong>Formule :</strong> Pour des sélections indépendantes : chance de tout gagner = chance 1 × chance 2 × … .</p>
+<p class="bect"><strong>Exemple :</strong> Trois sélections indépendantes ayant chacune 60 % de chances donnent 0,6 × 0,6 × 0,6 = 0,216, soit 21,6 %.</p>
+</dd>
+<dt id="odds-and-accumulators-building">Comment les combinés sont créés</dt>
+<dd><p>Le site combine les cotes cochées, <a href="../../fr/explanations/#odds-and-accumulators-picks">nos choix</a> compris, selon le profil actif et les filtres de sélection. Il applique les critères d’admissibilité, de compatibilité et d’utilisation, puis classe les combinaisons. La génération ne prédit pas les paris gagnants. Les règles complètes figurent sous <a href="../../fr/#accumulators">Comment les combinés sont créés dans le panneau Combinés</a>. Les combinés ont aussi leur propre page : utilisez l’icône à côté du titre du panneau.</p>
+</dd>
+<dt id="odds-and-accumulators-responsible-gambling">Jeu responsable</dt>
+<dd><p>Les cotes ne sont pas une prédiction. 18+ · Réservé aux majeurs · Informations uniquement, pas un conseil de pari. Jouer comporte des risques : endettement, dépendance... Appelez le 09-74-75-13-13 (appel non surtaxé). joueurs-info-service.fr</p>
+</dd>
+</dl>
+<nav class="et34" aria-label="Chapitres du Guide — Cotes et combinés">
+<a href="../../fr/explanations/#player">Précédent — Joueur</a>
+<a href="../../fr/explanations/#accumulator-profile">Suivant — Profil des combinés</a>
+</nav>
+</section>
+<section class="f69y" id="accumulator-profile">
+<h2>Profil des combinés</h2>
+<p>Le Profil et les Filtres des sélections déterminent quelles cotes cochées le navigateur peut combiner. Ouvrez <a href="../../fr/#accumulators">Combinés</a> pour les modifier et lire les règles appliquées.</p>
+<dl class="l6ya">
+<dt id="accumulator-profile-limits">Sélections, cote combinée et nombre</dt>
+<dd><p>Sélections minimum et Sélections maximum limitent la taille de chaque combiné ; Cote combinée minimum et Cote combinée maximum limitent son prix exact avant arrondi. Nombre maximum de combinés limite le nombre créé. Rétablir les valeurs par défaut réinitialise le Profil, les mises restant séparées. Les réglages sont enregistrés dans ce navigateur.</p>
+</dd>
+<dt id="accumulator-profile-priorities">Priorités des cotes et cotes combinées</dt>
+<dd><p>Priorité des cotes ordonne les prix dans chaque groupe : autres marchés, puis nombre total de jeux · moins, puis plus. Le classement préfère moins de sélections, puis davantage de nos choix. Fiabilité la plus élevée en premier préfère ensuite les fiabilités minimale et moyenne les plus élevées, puis la cote combinée la plus basse. Cotes combinées hautes d’abord ou Cotes combinées basses d’abord place cette priorité avant la fiabilité. À égalité, les sélections servent à garder un ordre fixe.</p>
+</dd>
+<dt id="accumulator-profile-one-side">Un seul côté par match</dt>
+<dd><p>Dans l’ensemble des combinés, un match garde les cotes admissibles d’un seul joueur : fiabilité la plus élevée, puis favori du marché Vainqueur du match, puis cote admissible plus basse, puis joueur à domicile. Les cotes sans côté restent admissibles. Les cotes écartées restent cochées. Chaque combiné utilise toujours au plus une cote par match.</p>
+</dd>
+<dt id="accumulator-profile-share">Part max par match (%)</dt>
+<dd><p>Elle limite la fraction des combinés finaux pouvant contenir un match, tous ses marchés confondus. Le nombre autorisé est arrondi vers le bas, avec au moins une apparition permise. Vide signifie aucune limite de part. Peu de matchs peuvent empêcher d’atteindre la part ou le nombre demandé ; le résultat explique la limite.</p>
+</dd>
+<dt id="accumulator-profile-uses">Utilisations par défaut et automatiques</dt>
+<dd><p>Le réglage Utilisations par cote par défaut s’applique sauf si une cote a ses propres Utilisations max. Le réglage Utilisations minimum auto choisit la plus petite valeur par défaut atteignant Nombre maximum de combinés, ou la plus petite produisant le plus de combinés. Les limites propres et parts par match restent actives. La valeur choisie ne modifie pas votre valeur par défaut enregistrée.</p>
+</dd>
+<dt id="accumulator-profile-filters">Filtres des sélections et fiabilité</dt>
+<dd><p>Dans Filtres des sélections, les cases Utiliser et les bornes de cotes et de fiabilité décident quelles cotes cochées peuvent entrer dans les combinés. Une borne propre à un marché remplace la borne globale ; vide signifie aucune limite. Les limites de fiabilité concernent uniquement nos choix ; les cotes que vous avez cochées vous-même restent admissibles. Les filtres écartent des cotes à la création des combinés sans les décocher.</p>
+</dd>
+<dt id="accumulator-profile-rules">Règles de création des combinés</dt>
+<dd><p>Comment les combinés sont créés liste les règles actives et le classement. Les matchs commencés et dates non confirmées sont écartés ; les horaires inconnus restent admissibles à date confirmée. Un combiné utilise un bookmaker et une cote par match. Le panneau des règles indique la limite de recherche. Si la recherche s’arrête à cette limite, un message de résultat indique qu’il y a trop de combinaisons pour toutes les examiner et demande de cocher moins de cotes ou de resserrer le profil.</p>
+</dd>
+<dt id="accumulator-profile-stakes">Mises et devise</dt>
+<dd><p>Saisissez une mise par défaut positive avec au plus deux décimales, ou laissez-la vide. Une fiche en hérite jusqu’à la saisie d’une mise propre ; vider la mise d’une fiche rétablit cet héritage quand vous quittez le champ. Le gain potentiel inclut la mise. EUR et USD changent la devise affichée sans conversion. Les mises ne changent pas la création des combinés et ne placent aucun pari.</p>
+</dd>
+<dt id="accumulator-profile-cards">Fiches des combinés, tri et suppression</dt>
+<dd><p>Les fiches indiquent Notre choix ou Votre choix pour chaque sélection et montrent la fiabilité connue. Heure ↑, Cote ↑ et Fiabilité ↑ trient les sélections par ordre croissant ; les sélections et la cote combinée restent identiques. Le bouton Supprimer le combiné, suivi de son numéro, retire une fiche affichée sans recréer les combinés. Utiliser Créer les combinés à nouveau peut la reproduire.</p>
+</dd>
+<dt id="accumulator-profile-transfers">Changements, export et import</dt>
+<dd><p>Modifier les cotes cochées, le profil ou les filtres rend le résultat affiché périmé. Créez-les à nouveau avec Créer les combinés pour appliquer ces changements. Exporter garde les réglages, choix, mises et fiches du jour ; Importer les restaure sans recréer les combinés. Ces fichiers diffèrent des <a href="../../fr/explanations/#my-bets-downloads">téléchargements de paris placés</a>. Aucune action ne soumet de pari au bookmaker.</p>
+</dd>
+</dl>
+<nav class="et34" aria-label="Chapitres du Guide — Profil des combinés">
+<a href="../../fr/explanations/#odds-and-accumulators">Précédent — Cotes et combinés</a>
+<a href="../../fr/explanations/#my-bets">Suivant — Mes paris</a>
+</nav>
+</section>
+<section class="f69y" id="my-bets">
+<h2>Mes paris</h2>
+<p>Ce sont vos notes enregistrées dans le navigateur indiquant que vous avez placé les paris vous-même. Le site ne soumet pas de paris et ne calcule pas de bénéfice.</p>
+<dl class="l6ya">
+<dt id="my-bets-marks">Enregistrer et retirer un pari</dt>
+<dd><p>Marquer comme placé enregistre une copie du combiné et déplace sa fiche dans Mes paris placés. Les créations suivantes n’incluent plus un combiné qui s’y trouve déjà. Retirer de mes paris demande confirmation, puis retire l’enregistrement. Utilisez le bouton explicite : cliquer sur le fond n’enregistre pas le pari.</p>
+</dd>
+<dt id="my-bets-snapshots">Copies enregistrées et mises</dt>
+<dd><p>Un enregistrement garde les sélections, prix, fiabilité, mise et réglages d’origine au moment du marquage. Les créations de combinés et les actualisations suivantes le laissent intact. Modifier la mise dans Mes paris placés met à jour sa mise enregistrée et son gain potentiel ; changer le défaut global ou la devise laisse les enregistrements existants intacts.</p>
+</dd>
+<dt id="my-bets-downloads">Télécharger le jour ou tous les paris</dt>
+<dd><p>Télécharger mes paris du jour utilise le jour sélectionné. Télécharger tous mes paris inclut les jours enregistrés lisibles dans ce navigateur. Les deux sont des fichiers JSON contenant vos paris et les réglages de leur création, par exemple pour votre propre suivi. Ces téléchargements diffèrent de l’export et de l’import des combinés.</p>
+</dd>
+<dt id="my-bets-clear">Stockage et effacement</dt>
+<dd><p>Les paris sont enregistrés uniquement dans ce navigateur sur cet appareil. Téléchargez-les avant de les effacer. Effacer mes paris demande confirmation et retire les jours enregistrés, même illisibles ; annuler les conserve. Cotes cochées, profil, mises et fiches créées restent en place. Des enregistrements illisibles bloquent l’enregistrement et signalent une erreur au lieu d’être écrasés.</p>
+</dd>
+</dl>
+<nav class="et34" aria-label="Chapitres du Guide — Mes paris">
+<a href="../../fr/explanations/#accumulator-profile">Précédent — Profil des combinés</a>
+</nav>
+</section>
+</div>
+        <section class="j6h2">
+          <h2>Le tennis expliqué, question par question</h2>
+          <ul>
+            <li><a href="../../fr/explanations/tennis-scoring/">Comment compter les points au tennis : jeux, sets et tie-break</a></li>
+            <li><a href="../../fr/explanations/tennis-odds/">Comprendre les cotes au tennis : pourcentage et marge</a></li>
+            <li><a href="../../fr/explanations/tennis-tournaments/">Les tournois de tennis : Grand Chelem, 1000, 500 et 250</a></li>
+            <li><a href="../../fr/explanations/tennis-surfaces/">Les surfaces au tennis : dur, terre battue et gazon</a></li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <footer class="sj88">
+      <div class="z9om v2vg">
+        <nav class="hf4k" aria-label="Informations sur le site">
+          <div class="q1b0">
+            <h2 class="gf7i">H2H Edge</h2>
+            <a href="../../fr/">Matchs</a>
+            <a href="../../fr/explanations/" aria-current="page">Guide</a>
+            <a href="../../fr/tournaments/">Tournois</a>
+            <a href="../../fr/accumulators/" id="rmr5">Combinés</a>
+          </div>
+          <div class="q1b0">
+            <h2 class="gf7i">À propos</h2>
+            <a href="../../fr/legal/">Mentions légales</a>
+            <a href="../../fr/privacy/">Confidentialité</a>
+            <a href="../../fr/disclaimer/">Avertissement</a>
+            <a href="../../fr/contact/">Contact</a>
+          </div>
+        </nav>
+        <p class="mygu">18+ · Réservé aux majeurs · Informations uniquement, pas un conseil de pari.</p>
+        <p class="x7vf">© 2026 H2H Edge - <span class="ubp2">v1.4.0</span></p>
+      </div>
+    </footer>
+  </body>
+</html>
