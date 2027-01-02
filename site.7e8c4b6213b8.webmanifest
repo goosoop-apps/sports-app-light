@@ -1,0 +1,20 @@
+{
+  "name": "H2H Edge",
+  "short_name": "H2H Edge",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#f4f6f0",
+  "theme_color": "#24472e",
+  "icons": [
+    {
+      "src": "assets/favicon.544c4c6c720a.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/apple-touch-icon.5d030e3ebe42.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
